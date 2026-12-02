@@ -1,0 +1,9 @@
+cidade,estado,regiao,latitude,longitude,total_aplicacoes,custo_total
+Curitiba,PR,Região Metropolitana de Curitiba,-25.4284,-49.2733,65,3785.00
+Maringá,PR,Noroeste do Paraná,-23.4205,-51.9333,28,1475.80
+Londrina,PR,Norte do Paraná,-23.3045,-51.1696,25,1384.80
+Cascavel,PR,Oeste do Paraná,-24.9578,-53.4595,21,1162.30
+Foz do Iguaçu,PR,Oeste do Paraná,-25.5163,-54.5854,20,1101.60
+Ponta Grossa,PR,Campos Gerais,-25.0916,-50.1668,16,1051.30
+São José dos Pinhais,PR,Região Metropolitana de Curitiba,-25.5705,-49.1908,15,963.90
+Guarapuava,PR,Centro-Sul do Paraná,-25.3907,-51.4626,11,541.30

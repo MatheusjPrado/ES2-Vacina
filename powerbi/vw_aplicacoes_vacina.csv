@@ -1,0 +1,10 @@
+nome_vacina,fabricante,tipo_vacina,doenca_prevencao,total_aplicacoes,custo_total
+Influenza Quadrivalente,Instituto Butantan,Vírus Inativado,Influenza,95,4645.50
+Hepatite B,Fiocruz,Recombinante,Hepatite B,23,816.50
+COVID-19 Bivalente,Pfizer,mRNA,COVID-19,18,1530.00
+HPV Quadrivalente,Merck,Recombinante,HPV,15,1800.00
+Tétano / Difteria (dT),Bio-Manguinhos,Toxoides,Tétano e Difteria,12,264.00
+Hepatite A,GSK,Vírus Inativado,Hepatite A,10,700.00
+Febre Amarela,Bio-Manguinhos,Vírus Vivo Atenuado,Febre Amarela,10,400.00
+Tríplice Viral (SCR),Fiocruz,Vírus Vivo Atenuado,"Sarampo, Caxumba e Rubéola",10,550.00
+Pneumocócica 23,Pfizer,Polissacarídica,Pneumonia Pneumocócica,8,760.00

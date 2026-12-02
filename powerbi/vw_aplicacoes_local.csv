@@ -1,0 +1,11 @@
+nome_local,tipo_local,cidade,estado,regiao,total_aplicacoes,custo_total
+Clínica Empresa Matriz,Clínica Empresarial,Curitiba,PR,Região Metropolitana de Curitiba,62,3567.20
+Posto de Saúde Norte,UBS,Maringá,PR,Noroeste do Paraná,28,1475.80
+Hospital Municipal,Hospital,Londrina,PR,Norte do Paraná,25,1384.80
+Clínica Vacinar Cascavel,Clínica Particular,Cascavel,PR,Oeste do Paraná,21,1162.30
+UBS Centro,UBS,Foz do Iguaçu,PR,Oeste do Paraná,18,1030.70
+UBS Oficinas,UBS,Ponta Grossa,PR,Campos Gerais,16,1051.30
+Clínica Empresa Filial SJ,Clínica Empresarial,São José dos Pinhais,PR,Região Metropolitana de Curitiba,15,963.90
+Unidade Móvel Regional,Unidade Móvel,Guarapuava,PR,Centro-Sul do Paraná,11,541.30
+UBS Boqueirão,UBS,Curitiba,PR,Região Metropolitana de Curitiba,3,217.80
+UBS Vila A,UBS,Foz do Iguaçu,PR,Oeste do Paraná,2,70.90

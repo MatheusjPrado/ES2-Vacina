@@ -1,0 +1,10 @@
+departamento,total_empregados,empregados_vacinados,cobertura_percentual,total_aplicacoes
+Administrativo,5,5,100.00,18
+Comercial,8,8,100.00,21
+Financeiro,7,7,100.00,20
+Marketing,5,5,100.00,18
+Operações,7,7,100.00,23
+Qualidade,6,6,100.00,15
+Recursos Humanos,5,5,100.00,18
+Saúde Ocupacional,6,6,100.00,22
+Tecnologia da Informação,11,11,100.00,46
