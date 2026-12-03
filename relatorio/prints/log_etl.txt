@@ -1,0 +1,14 @@
+DAG etl_vacinas - execução manual__2026-12-03T23:03:33+00:00
+23:03:34  [ETL] extract_mariadb        empregados=76 locais=10 vacinas=10 aplicacoes=202 | lidos da origem (MariaDB)
+23:03:35  [ETL] validate_required      empregados=76 locais=10 vacinas=10 aplicacoes=202 | 0 aplicacoes sem campo obrigatorio descartadas
+23:03:36  [ETL] treat_nulls            empregados=76 locais=10 vacinas=10 aplicacoes=202 | 3 empregados com campo nulo preenchido, 1 custos nulos preenchidos
+23:03:36  [ETL] remove_duplicates      empregados=76 locais=10 vacinas=10 aplicacoes=201 | duplicados removidos: 0 empregados, 0 locais, 0 vacinas, 1 aplicacoes
+23:03:38  [ETL] standardize_names      empregados=76 locais=10 vacinas=10 aplicacoes=201 | 7 empregados com cidade/UF padronizada
+23:03:39  [ETL] apply_business_rules   empregados=76 locais=10 vacinas=9 aplicacoes=201 | 1 vacina(s) duplicada(s) unificada(s) {'VAC002': 'VAC001'}, 0 aplicacao(oes) orfa(s) ou repetida(s) apos a unificacao descartada(s)
+23:03:40  [ETL] dim_empregado          76 chaves substitutas (1001 a 1076)
+23:03:40  [ETL] dim_local_vacinacao    10 chaves substitutas (2001 a 2010)
+23:03:40  [ETL] dim_vacina             9 chaves substitutas (3001 a 3009)
+23:03:40  [ETL] fato_aplicacao         201 chaves substitutas (50001 a 50201)
+23:03:41  [ETL] load_dimensions        dim_empregado=76 dim_local_vacinacao=10 dim_vacina=9 linhas carregadas
+23:03:41  [ETL] load_fact              fato_aplicacao=201 linhas carregadas, custo total=11466.00
+23:03:43  [ETL] refresh_views          7 views recriadas e SELECT concedido a powerbi_vacinas

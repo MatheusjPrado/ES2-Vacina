@@ -1,3 +1,4 @@
+import logging
 from datetime import datetime, timedelta, date
 
 from airflow import DAG
@@ -122,6 +123,18 @@ def para_data(v):
     return datetime.strptime(str(v)[:10], "%Y-%m-%d").date()
 
 
+log = logging.getLogger("airflow.task")
+
+
+def resumo(etapa, dados, detalhe=""):
+    """Registra no log da tarefa quantos registros seguem para a próxima etapa."""
+    log.info(
+        "[ETL] %-22s empregados=%d locais=%d vacinas=%d aplicacoes=%d%s",
+        etapa, len(dados["empregados"]), len(dados["locais"]), len(dados["vacinas"]),
+        len(dados["aplicacoes"]), (" | " + detalhe) if detalhe else "",
+    )
+
+
 def rows_to_dicts(cur, cols):
     return [dict(zip(cols, r)) for r in cur.fetchall()]
 
@@ -179,10 +192,9 @@ def extract_mariadb(**context):
     cur.close()
     conn.close()
 
-    context["ti"].xcom_push(
-        key="dados",
-        value={"empregados": empregados, "locais": locais, "vacinas": vacinas, "aplicacoes": aplicacoes},
-    )
+    dados = {"empregados": empregados, "locais": locais, "vacinas": vacinas, "aplicacoes": aplicacoes}
+    resumo("extract_mariadb", dados, "lidos da origem (MariaDB)")
+    context["ti"].xcom_push(key="dados", value=dados)
 
 
 def validate_required(**context):
@@ -191,13 +203,17 @@ def validate_required(**context):
     for a in dados["aplicacoes"]:
         if a.get("empregado_id") and a.get("local_id") and a.get("vacina_id") and a.get("data_aplicacao"):
             ok.append(a)
+    descartadas = len(dados["aplicacoes"]) - len(ok)
     dados["aplicacoes"] = ok
+    resumo("validate_required", dados, f"{descartadas} aplicacoes sem campo obrigatorio descartadas")
     context["ti"].xcom_push(key="dados", value=dados)
 
 
 def treat_nulls(**context):
     dados = context["ti"].xcom_pull(key="dados", task_ids="validate_required")
 
+    campos = ("sexo", "cargo", "departamento", "cidade", "estado")
+    emp_nulo = sum(1 for e in dados["empregados"] if any(not e.get(c) for c in campos))
     for e in dados["empregados"]:
         e["sexo"] = e.get("sexo") or "N"
         e["cargo"] = e.get("cargo") or "Não informado"
@@ -221,12 +237,16 @@ def treat_nulls(**context):
             v["valor_custo_padrao"] = 0.0
 
     custos = {v["vacina_id"]: v["valor_custo_padrao"] for v in dados["vacinas"]}
+    custo_nulo = 0
     for a in dados["aplicacoes"]:
         if not a.get("quantidade_dose") or a["quantidade_dose"] <= 0:
             a["quantidade_dose"] = 1
         if a.get("valor_custo") is None:
             a["valor_custo"] = float(custos.get(a["vacina_id"], 0))
+            custo_nulo += 1
 
+    resumo("treat_nulls", dados,
+           f"{emp_nulo} empregados com campo nulo preenchido, {custo_nulo} custos nulos preenchidos")
     context["ti"].xcom_push(key="dados", value=dados)
 
 
@@ -244,6 +264,7 @@ def remove_duplicates(**context):
             out.append(item)
         return out
 
+    antes = {k: len(v) for k, v in dados.items()}
     dados["empregados"] = uniq(dados["empregados"], "empregado_id")
     dados["locais"] = uniq(dados["locais"], "local_id")
     dados["vacinas"] = uniq(dados["vacinas"], "vacina_id")
@@ -257,15 +278,20 @@ def remove_duplicates(**context):
         visto.add(k)
         apps.append(a)
     dados["aplicacoes"] = apps
+    removidos = ", ".join(f"{antes[k] - len(v)} {k}" for k, v in dados.items())
+    resumo("remove_duplicates", dados, f"duplicados removidos: {removidos}")
     context["ti"].xcom_push(key="dados", value=dados)
 
 
 def standardize_names(**context):
     dados = context["ti"].xcom_pull(key="dados", task_ids="remove_duplicates")
 
+    alterados = 0
     for e in dados["empregados"]:
+        antes = (e.get("cidade"), e.get("estado"))
         e["cidade"] = cidade_ok(e.get("cidade"))
         e["estado"] = estado_ok(e.get("estado"))
+        alterados += antes != (e["cidade"], e["estado"])
         if e.get("nome_empregado"):
             e["nome_empregado"] = " ".join(p.capitalize() for p in e["nome_empregado"].split())
 
@@ -276,6 +302,7 @@ def standardize_names(**context):
     for v in dados["vacinas"]:
         v["nome_vacina"] = vacina_ok(v.get("nome_vacina"))
 
+    resumo("standardize_names", dados, f"{alterados} empregados com cidade/UF padronizada")
     context["ti"].xcom_push(key="dados", value=dados)
 
 
@@ -335,7 +362,11 @@ def apply_business_rules(**context):
             continue
         visto.add(k)
         validas.append(a)
+    descartadas = len(dados["aplicacoes"]) - len(validas)
     dados["aplicacoes"] = validas
+    resumo("apply_business_rules", dados,
+           f"{len(remap)} vacina(s) duplicada(s) unificada(s) {remap}, "
+           f"{descartadas} aplicacao(oes) orfa(s) ou repetida(s) apos a unificacao descartada(s)")
     context["ti"].xcom_push(key="dados", value=dados)
 
 
@@ -413,6 +444,10 @@ def generate_surrogate_keys(**context):
             }
         )
 
+    for nome, linhas, chave in [("dim_empregado", dim_emp, "empregado_sk"), ("dim_local_vacinacao", dim_loc, "local_sk"),
+                                ("dim_vacina", dim_vac, "vacina_sk"), ("fato_aplicacao", fato, "aplicacao_sk")]:
+        if linhas:
+            log.info("[ETL] %-22s %d chaves substitutas (%d a %d)", nome, len(linhas), linhas[0][chave], linhas[-1][chave])
     context["ti"].xcom_push(
         key="dw",
         value={"dim_empregado": dim_emp, "dim_local": dim_loc, "dim_vacina": dim_vac, "fato": fato},
@@ -467,6 +502,8 @@ def load_dimensions(**context):
     conn.commit()
     cur.close()
     conn.close()
+    log.info("[ETL] load_dimensions        dim_empregado=%d dim_local_vacinacao=%d dim_vacina=%d linhas carregadas",
+             len(dw["dim_empregado"]), len(dw["dim_local"]), len(dw["dim_vacina"]))
 
 
 def load_fact(**context):
@@ -525,6 +562,9 @@ def load_fact(**context):
         dw["fato"],
     )
     conn.commit()
+    cur.execute("SELECT COUNT(*), SUM(valor_custo) FROM fato_aplicacao")
+    linhas, custo = cur.fetchone()
+    log.info("[ETL] load_fact              fato_aplicacao=%d linhas carregadas, custo total=%.2f", linhas, custo or 0)
     cur.close()
     conn.close()
 
@@ -546,6 +586,7 @@ def refresh_views(**context):
         TO powerbi_vacinas
         """
     )
+    log.info("[ETL] refresh_views          7 views recriadas e SELECT concedido a powerbi_vacinas")
 
 
 with DAG(
