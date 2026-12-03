@@ -1,0 +1,111 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "barraCustoVacina",
+  "position": {
+    "x": 860,
+    "y": 370,
+    "z": 2000,
+    "height": 330,
+    "width": 400,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_aplicacoes_vacina"
+                    }
+                  },
+                  "Property": "nome_vacina"
+                }
+              },
+              "queryRef": "vw_aplicacoes_vacina.nome_vacina",
+              "nativeQueryRef": "nome_vacina"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_aplicacoes_vacina"
+                    }
+                  },
+                  "Property": "Custo por Vacina"
+                }
+              },
+              "queryRef": "vw_aplicacoes_vacina.Custo por Vacina",
+              "nativeQueryRef": "Custo por Vacina"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "vw_aplicacoes_vacina"
+                  }
+                },
+                "Property": "Custo por Vacina"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Custo por vacina (R$)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

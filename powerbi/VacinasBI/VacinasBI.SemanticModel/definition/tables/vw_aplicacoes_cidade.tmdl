@@ -1,0 +1,90 @@
+table vw_aplicacoes_cidade
+	lineageTag: 4ce57740-f8f2-4eba-85e2-650db7ff4a44
+
+	measure 'Aplicações por Cidade' = SUM(vw_aplicacoes_cidade[total_aplicacoes])
+		formatString: #,0
+		lineageTag: e0fbf6fc-c2a0-47ce-94ae-0fdc1114c342
+
+	column cidade
+		dataType: string
+		dataCategory: City
+		lineageTag: f8a6106f-0f77-41af-8f4e-b948b24ce84c
+		summarizeBy: none
+		sourceColumn: cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column estado
+		dataType: string
+		dataCategory: StateOrProvince
+		lineageTag: a5788dcc-1c21-46e5-b07f-2b39c9a168a6
+		summarizeBy: none
+		sourceColumn: estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column regiao
+		dataType: string
+		lineageTag: e5cdafaa-54eb-4980-b48c-f5b1bd62f1b4
+		summarizeBy: none
+		sourceColumn: regiao
+
+		annotation SummarizationSetBy = Automatic
+
+	column local_mapa
+		dataType: string
+		dataCategory: Place
+		lineageTag: a5e93fbf-9b58-4ff9-9d60-c71df60bb0b5
+		summarizeBy: none
+		sourceColumn: local_mapa
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitude
+		dataType: double
+		formatString: 0.0000
+		dataCategory: Latitude
+		lineageTag: 13c97a1b-ec96-49ba-b7f9-b23d3ce48c99
+		summarizeBy: none
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = Automatic
+
+	column longitude
+		dataType: double
+		formatString: 0.0000
+		dataCategory: Longitude
+		lineageTag: 04d170a7-cbf7-47f8-be9a-0abb9a09a78a
+		summarizeBy: none
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_aplicacoes
+		dataType: int64
+		formatString: #,0
+		lineageTag: 524dae45-d69a-46e8-8676-2ce5de96289e
+		summarizeBy: sum
+		sourceColumn: total_aplicacoes
+
+		annotation SummarizationSetBy = Automatic
+
+	column custo_total
+		dataType: double
+		formatString: R$ #,##0.00
+		lineageTag: 8424260d-e53f-4d28-9130-0af86b20c611
+		summarizeBy: sum
+		sourceColumn: custo_total
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_aplicacoes_cidade = m
+		mode: directQuery
+		source =
+				let
+				    Fonte = PostgreSQL.Database(Servidor, BancoDeDados),
+				    Dados = Fonte{[Schema="public",Item="vw_aplicacoes_cidade"]}[Data]
+				in
+				    Dados
+
+	annotation PBI_ResultType = Table

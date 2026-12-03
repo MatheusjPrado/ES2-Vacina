@@ -1,0 +1,100 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "roscaVacinas",
+  "position": {
+    "x": 720,
+    "y": 125,
+    "z": 4000,
+    "height": 285,
+    "width": 540,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_aplicacoes_vacina"
+                    }
+                  },
+                  "Property": "nome_vacina"
+                }
+              },
+              "queryRef": "vw_aplicacoes_vacina.nome_vacina",
+              "nativeQueryRef": "nome_vacina"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_aplicacoes_vacina"
+                    }
+                  },
+                  "Property": "Aplicações por Vacina"
+                }
+              },
+              "queryRef": "vw_aplicacoes_vacina.Aplicações por Vacina",
+              "nativeQueryRef": "Aplicações por Vacina"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Participação percentual das vacinas aplicadas'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

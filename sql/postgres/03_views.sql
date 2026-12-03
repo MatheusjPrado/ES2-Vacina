@@ -4,7 +4,8 @@ SELECT
     c.mes,
     c.nome_mes,
     SUM(f.quantidade_dose) AS total_aplicacoes,
-    SUM(f.valor_custo) AS custo_total
+    SUM(f.valor_custo) AS custo_total,
+    TO_CHAR(MAKE_DATE(c.ano, c.mes, 1), 'YYYY-MM') AS periodo
 FROM fato_aplicacao f
 JOIN dim_calendar c ON c.data_sk = f.data_sk
 GROUP BY c.ano, c.mes, c.nome_mes
@@ -105,7 +106,8 @@ SELECT
         ELSE NULL
     END AS longitude,
     SUM(f.quantidade_dose) AS total_aplicacoes,
-    SUM(f.valor_custo) AS custo_total
+    SUM(f.valor_custo) AS custo_total,
+    l.cidade || ', ' || l.estado || ', Brasil' AS local_mapa
 FROM fato_aplicacao f
 JOIN dim_local_vacinacao l ON l.local_sk = f.local_sk
 GROUP BY l.cidade, l.estado, l.regiao

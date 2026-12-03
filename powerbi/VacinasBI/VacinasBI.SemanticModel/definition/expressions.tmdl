@@ -1,0 +1,9 @@
+expression Servidor = "localhost:5433" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 754666b7-0e8a-4401-89b2-1c3543549d4d
+
+	annotation PBI_ResultType = Text
+
+expression BancoDeDados = "vacinas_dw" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: e3c2cca7-31a2-4094-991b-bd18d4841a4e
+
+	annotation PBI_ResultType = Text

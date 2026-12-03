@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "mapaCidades",
+  "position": {
+    "x": 20,
+    "y": 20,
+    "z": 0,
+    "height": 680,
+    "width": 760,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "map",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_aplicacoes_cidade"
+                    }
+                  },
+                  "Property": "local_mapa"
+                }
+              },
+              "queryRef": "vw_aplicacoes_cidade.local_mapa",
+              "nativeQueryRef": "local_mapa"
+            }
+          ]
+        },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_aplicacoes_cidade"
+                    }
+                  },
+                  "Property": "Aplicações por Cidade"
+                }
+              },
+              "queryRef": "vw_aplicacoes_cidade.Aplicações por Cidade",
+              "nativeQueryRef": "Aplicações por Cidade"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Distribuição das aplicações por cidade'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

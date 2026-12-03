@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 640" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+  <rect width="980" height="640" fill="#fff"/>
+  <text x="490" y="28" font-size="18" font-weight="700" text-anchor="middle" fill="#263238">Modelo Estrela — vacinas_dw</text>
+  <text x="490" y="48" font-size="12" text-anchor="middle" fill="#546e7a">Grão: uma dose de vacina aplicada a um empregado em uma data e local</text>
+
+  <!-- ligações -->
+  <g stroke="#78909c" stroke-width="2">
+    <line x1="235" y1="200" x2="395" y2="300"/>
+    <line x1="745" y1="200" x2="585" y2="300"/>
+    <line x1="235" y1="470" x2="395" y2="380"/>
+    <line x1="745" y1="470" x2="585" y2="380"/>
+  </g>
+  <g font-size="11" fill="#546e7a">
+    <text x="300" y="238">1 : N</text><text x="650" y="238">1 : N</text>
+    <text x="300" y="440">1 : N</text><text x="650" y="440">1 : N</text>
+  </g>
+
+  <!-- fato -->
+  <g>
+    <rect x="385" y="250" width="210" height="190" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="2.5"/>
+    <rect x="385" y="250" width="210" height="30" rx="8" fill="#ef6c00"/>
+    <text x="490" y="270" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">FATO_APLICACAO</text>
+    <text x="398" y="300">🔑 aplicacao_sk  <tspan fill="#78909c">INTEGER</tspan></text>
+    <text x="398" y="322">🔗 empregado_sk  <tspan fill="#78909c">FK</tspan></text>
+    <text x="398" y="344">🔗 local_sk  <tspan fill="#78909c">FK</tspan></text>
+    <text x="398" y="366">🔗 vacina_sk  <tspan fill="#78909c">FK</tspan></text>
+    <text x="398" y="388">🔗 data_sk  <tspan fill="#78909c">FK (AAAAMMDD)</tspan></text>
+    <text x="398" y="410">Σ quantidade_dose  <tspan fill="#78909c">INTEGER</tspan></text>
+    <text x="398" y="432">Σ valor_custo  <tspan fill="#78909c">NUMERIC(10,2)</tspan></text>
+  </g>
+
+  <!-- dim_empregado -->
+  <g>
+    <rect x="40" y="70" width="200" height="252" rx="8" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+    <rect x="40" y="70" width="200" height="30" rx="8" fill="#1e88e5"/>
+    <text x="140" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">DIM_EMPREGADO</text>
+    <text x="52" y="120">🔑 empregado_sk</text>
+    <text x="52" y="141">empregado_id (origem)</text>
+    <text x="52" y="162">nome_empregado</text>
+    <text x="52" y="183">sexo</text>
+    <text x="52" y="204">data_nascimento</text>
+    <text x="52" y="225">faixa_etaria (calculada)</text>
+    <text x="52" y="246">cargo</text>
+    <text x="52" y="267">departamento</text>
+    <text x="52" y="288">cidade</text>
+    <text x="52" y="309">estado</text>
+  </g>
+
+  <!-- dim_local -->
+  <g>
+    <rect x="740" y="70" width="200" height="190" rx="8" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+    <rect x="740" y="70" width="200" height="30" rx="8" fill="#43a047"/>
+    <text x="840" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">DIM_LOCAL_VACINACAO</text>
+    <text x="752" y="120">🔑 local_sk</text>
+    <text x="752" y="141">local_id (origem)</text>
+    <text x="752" y="162">nome_local</text>
+    <text x="752" y="183">tipo_local</text>
+    <text x="752" y="204">cidade</text>
+    <text x="752" y="225">estado</text>
+    <text x="752" y="246">regiao</text>
+  </g>
+
+  <!-- dim_vacina -->
+  <g>
+    <rect x="40" y="400" width="200" height="190" rx="8" fill="#f3e5f5" stroke="#8e24aa" stroke-width="2"/>
+    <rect x="40" y="400" width="200" height="30" rx="8" fill="#8e24aa"/>
+    <text x="140" y="420" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">DIM_VACINA</text>
+    <text x="52" y="450">🔑 vacina_sk</text>
+    <text x="52" y="471">vacina_id (origem)</text>
+    <text x="52" y="492">nome_vacina</text>
+    <text x="52" y="513">fabricante</text>
+    <text x="52" y="534">tipo_vacina</text>
+    <text x="52" y="555">doenca_prevencao</text>
+    <text x="52" y="576">quantidade_doses</text>
+  </g>
+
+  <!-- dim_calendar -->
+  <g>
+    <rect x="740" y="360" width="200" height="268" rx="8" fill="#fce4ec" stroke="#d81b60" stroke-width="2"/>
+    <rect x="740" y="360" width="200" height="30" rx="8" fill="#d81b60"/>
+    <text x="840" y="380" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">DIM_CALENDAR</text>
+    <text x="752" y="410">🔑 data_sk (AAAAMMDD)</text>
+    <text x="752" y="431">data_completa</text>
+    <text x="752" y="452">dia</text>
+    <text x="752" y="473">mes · nome_mes</text>
+    <text x="752" y="494">trimestre</text>
+    <text x="752" y="515">semestre</text>
+    <text x="752" y="536">ano</text>
+    <text x="752" y="557">dia_semana · nome_dia</text>
+    <text x="752" y="578">fim_semana (S/N)</text>
+    <text x="752" y="608" fill="#78909c">2024-01-01 a 2027-12-31</text>
+  </g>
+</svg>

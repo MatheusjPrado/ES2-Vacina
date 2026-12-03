@@ -5,12 +5,12 @@
       "details": {
         "protocol": "postgresql",
         "address": {
-          "server": "localhost",
+          "server": "localhost:5433",
           "database": "vacinas_dw"
         }
       },
       "options": {},
-      "mode": "Import"
+      "mode": "DirectQuery"
     }
   ]
 }

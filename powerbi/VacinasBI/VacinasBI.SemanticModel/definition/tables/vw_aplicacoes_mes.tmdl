@@ -1,0 +1,73 @@
+table vw_aplicacoes_mes
+	lineageTag: 8647d4c8-9ed1-4791-815a-a5791696e828
+
+	measure 'Aplicações no Mês' = SUM(vw_aplicacoes_mes[total_aplicacoes])
+		formatString: #,0
+		lineageTag: 32fee74b-c075-4cf0-9cec-cc51781286e6
+
+	measure 'Custo no Mês' = SUM(vw_aplicacoes_mes[custo_total])
+		formatString: R$ #,##0.00
+		lineageTag: 8765aeee-d43e-460d-8e1d-4a842affe1f4
+
+	column ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 0222e6da-4727-44b3-8011-fabd009304b3
+		summarizeBy: none
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes
+		dataType: int64
+		formatString: 0
+		lineageTag: cb9d95a9-f5b4-41fa-9cf2-b5b8ba57718b
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_mes
+		dataType: string
+		lineageTag: fa5f8c8b-ed18-4a6d-9663-71e0e19e04d0
+		summarizeBy: none
+		sourceColumn: nome_mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column periodo
+		dataType: string
+		lineageTag: 78cc11c6-d984-47b5-b41b-ffa4dfdaceba
+		summarizeBy: none
+		sourceColumn: periodo
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_aplicacoes
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3544ee6d-f038-4b90-bb85-536065fcb2e8
+		summarizeBy: sum
+		sourceColumn: total_aplicacoes
+
+		annotation SummarizationSetBy = Automatic
+
+	column custo_total
+		dataType: double
+		formatString: R$ #,##0.00
+		lineageTag: 79f7d19d-92f8-4899-b80f-86902c3f8108
+		summarizeBy: sum
+		sourceColumn: custo_total
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_aplicacoes_mes = m
+		mode: directQuery
+		source =
+				let
+				    Fonte = PostgreSQL.Database(Servidor, BancoDeDados),
+				    Dados = Fonte{[Schema="public",Item="vw_aplicacoes_mes"]}[Data]
+				in
+				    Dados
+
+	annotation PBI_ResultType = Table

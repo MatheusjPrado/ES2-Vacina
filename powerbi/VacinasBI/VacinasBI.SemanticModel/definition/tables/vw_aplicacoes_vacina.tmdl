@@ -1,0 +1,79 @@
+table vw_aplicacoes_vacina
+	lineageTag: 857fb163-99b1-4748-854a-f2fb7f289afe
+
+	measure 'Aplicações por Vacina' = SUM(vw_aplicacoes_vacina[total_aplicacoes])
+		formatString: #,0
+		lineageTag: 4023583f-7752-4dbf-9b67-f21c588f9f63
+
+	measure 'Custo por Vacina' = SUM(vw_aplicacoes_vacina[custo_total])
+		formatString: R$ #,##0.00
+		lineageTag: 70dfefde-a2f9-4e9b-a16b-f3bfa871e665
+
+	measure '% das Aplicações' = DIVIDE([Aplicações por Vacina], CALCULATE([Aplicações por Vacina], ALL(vw_aplicacoes_vacina)))
+		formatString: 0.0%
+		lineageTag: cdec7106-7ea6-4f37-95d5-d4597a651d44
+
+	measure 'Posição no Ranking' = IF(HASONEVALUE(vw_aplicacoes_vacina[nome_vacina]), RANKX(ALL(vw_aplicacoes_vacina), [Aplicações por Vacina], , DESC, Dense))
+		formatString: 0
+		lineageTag: 2de62add-935b-4ced-b416-065d8552ca14
+
+	column nome_vacina
+		dataType: string
+		lineageTag: 91014998-8a9e-47e5-863c-6e27b366ece8
+		summarizeBy: none
+		sourceColumn: nome_vacina
+
+		annotation SummarizationSetBy = Automatic
+
+	column fabricante
+		dataType: string
+		lineageTag: 50b815ed-dafe-48f7-827b-d176a0dcaf0b
+		summarizeBy: none
+		sourceColumn: fabricante
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_vacina
+		dataType: string
+		lineageTag: 2644ce84-37b1-4040-8262-1c05ccc8d07b
+		summarizeBy: none
+		sourceColumn: tipo_vacina
+
+		annotation SummarizationSetBy = Automatic
+
+	column doenca_prevencao
+		dataType: string
+		lineageTag: 13928087-68a9-4ce5-8c2a-8e4291057774
+		summarizeBy: none
+		sourceColumn: doenca_prevencao
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_aplicacoes
+		dataType: int64
+		formatString: #,0
+		lineageTag: a826d18a-522c-4f15-8532-cb8825846a4c
+		summarizeBy: sum
+		sourceColumn: total_aplicacoes
+
+		annotation SummarizationSetBy = Automatic
+
+	column custo_total
+		dataType: double
+		formatString: R$ #,##0.00
+		lineageTag: 6ecaba2f-44b6-48b6-89d9-a7bbf855273f
+		summarizeBy: sum
+		sourceColumn: custo_total
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_aplicacoes_vacina = m
+		mode: directQuery
+		source =
+				let
+				    Fonte = PostgreSQL.Database(Servidor, BancoDeDados),
+				    Dados = Fonte{[Schema="public",Item="vw_aplicacoes_vacina"]}[Data]
+				in
+				    Dados
+
+	annotation PBI_ResultType = Table

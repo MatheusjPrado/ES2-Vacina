@@ -1,0 +1,10 @@
+table_name         | privilege_type 
+---------------------------+----------------
+ vw_aplicacoes_cidade      | SELECT
+ vw_aplicacoes_local       | SELECT
+ vw_aplicacoes_mes         | SELECT
+ vw_aplicacoes_regiao      | SELECT
+ vw_aplicacoes_vacina      | SELECT
+ vw_cobertura_departamento | SELECT
+ vw_kpi_totais             | SELECT
+(7 rows)

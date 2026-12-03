@@ -9,7 +9,7 @@ st.set_page_config(page_title="Vacinas BI", layout="wide")
 
 DB_URL = os.getenv(
     "DW_URL",
-    "postgresql+psycopg2://powerbi_vacinas:powerbi123@localhost:5432/vacinas_dw",
+    "postgresql+psycopg2://powerbi_vacinas:powerbi123@localhost:5433/vacinas_dw",
 )
 
 

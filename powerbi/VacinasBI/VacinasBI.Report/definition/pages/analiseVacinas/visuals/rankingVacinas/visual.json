@@ -1,0 +1,169 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "rankingVacinas",
+  "position": {
+    "x": 20,
+    "y": 370,
+    "z": 1000,
+    "height": 330,
+    "width": 820,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_aplicacoes_vacina"
+                    }
+                  },
+                  "Property": "Posição no Ranking"
+                }
+              },
+              "queryRef": "vw_aplicacoes_vacina.Posição no Ranking",
+              "nativeQueryRef": "Posição no Ranking",
+              "displayName": "Pos."
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_aplicacoes_vacina"
+                    }
+                  },
+                  "Property": "nome_vacina"
+                }
+              },
+              "queryRef": "vw_aplicacoes_vacina.nome_vacina",
+              "nativeQueryRef": "nome_vacina",
+              "displayName": "Vacina"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_aplicacoes_vacina"
+                    }
+                  },
+                  "Property": "fabricante"
+                }
+              },
+              "queryRef": "vw_aplicacoes_vacina.fabricante",
+              "nativeQueryRef": "fabricante",
+              "displayName": "Fabricante"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_aplicacoes_vacina"
+                    }
+                  },
+                  "Property": "doenca_prevencao"
+                }
+              },
+              "queryRef": "vw_aplicacoes_vacina.doenca_prevencao",
+              "nativeQueryRef": "doenca_prevencao",
+              "displayName": "Doença"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_aplicacoes_vacina"
+                    }
+                  },
+                  "Property": "Aplicações por Vacina"
+                }
+              },
+              "queryRef": "vw_aplicacoes_vacina.Aplicações por Vacina",
+              "nativeQueryRef": "Aplicações por Vacina",
+              "displayName": "Aplicações"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_aplicacoes_vacina"
+                    }
+                  },
+                  "Property": "% das Aplicações"
+                }
+              },
+              "queryRef": "vw_aplicacoes_vacina.% das Aplicações",
+              "nativeQueryRef": "% das Aplicações",
+              "displayName": "%"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_aplicacoes_vacina"
+                    }
+                  },
+                  "Property": "Custo por Vacina"
+                }
+              },
+              "queryRef": "vw_aplicacoes_vacina.Custo por Vacina",
+              "nativeQueryRef": "Custo por Vacina",
+              "displayName": "Custo"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "vw_aplicacoes_vacina"
+                  }
+                },
+                "Property": "Posição no Ranking"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ranking de vacinas'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

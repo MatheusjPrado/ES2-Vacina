@@ -1,0 +1,8 @@
+tabela        | count 
+---------------------+-------
+ dim_empregado       |    76
+ dim_local_vacinacao |    10
+ dim_vacina          |     9
+ dim_calendar        |  1461
+ fato_aplicacao      |   201
+(5 rows)

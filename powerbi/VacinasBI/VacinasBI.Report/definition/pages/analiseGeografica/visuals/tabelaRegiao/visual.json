@@ -1,0 +1,109 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "tabelaRegiao",
+  "position": {
+    "x": 800,
+    "y": 440,
+    "z": 2000,
+    "height": 260,
+    "width": 460,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_aplicacoes_regiao"
+                    }
+                  },
+                  "Property": "regiao"
+                }
+              },
+              "queryRef": "vw_aplicacoes_regiao.regiao",
+              "nativeQueryRef": "regiao",
+              "displayName": "Região"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_aplicacoes_regiao"
+                    }
+                  },
+                  "Property": "Aplicações por Região"
+                }
+              },
+              "queryRef": "vw_aplicacoes_regiao.Aplicações por Região",
+              "nativeQueryRef": "Aplicações por Região",
+              "displayName": "Aplicações"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_aplicacoes_regiao"
+                    }
+                  },
+                  "Property": "Custo por Região"
+                }
+              },
+              "queryRef": "vw_aplicacoes_regiao.Custo por Região",
+              "nativeQueryRef": "Custo por Região",
+              "displayName": "Custo"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "vw_aplicacoes_regiao"
+                  }
+                },
+                "Property": "Aplicações por Região"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Aplicações por região'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

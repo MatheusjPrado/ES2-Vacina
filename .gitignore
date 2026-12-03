@@ -8,3 +8,12 @@ __pycache__/
 powerbi/install_log.txt
 powerbi/_kill_edge*.ps1
 .streamlit/
+relatorio/prints/_*.png
+powerbi/VacinasBI/**/.pbi/
+
+# Scripts auxiliares locais (gerar relatório, prints e projeto Power BI) — não versionados
+relatorio/gerar_relatorio.py
+relatorio/capturar_evidencias.py
+relatorio/capturar_powerbi.ps1
+relatorio/*.html
+powerbi/gerar_pbip.py

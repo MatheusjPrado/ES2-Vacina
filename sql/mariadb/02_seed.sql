@@ -60,7 +60,24 @@ INSERT INTO empregado (empregado_id, nome_empregado, sexo, data_nascimento, carg
 ('EMP0057', 'Marcos Paulo Teixeira', 'M', '1988-02-18', 'Analista Financeiro', 'Financeiro', 'Curitiba', 'PR'),
 ('EMP0058', 'Nathalia Ribeiro Alves', 'F', '1993-05-27', 'Analista de Marketing', 'Marketing', 'Maringá', 'PR'),
 ('EMP0059', 'Otavio Henrique Rocha', 'M', '1980-08-09', 'Técnico de Manutenção', 'Operações', 'Londrina', 'PR'),
-('EMP0060', 'Paula Cristina Mendes', 'F', '1989-11-30', 'Analista Administrativa', 'Administrativo', 'Foz do Iguaçu', 'PR');
+('EMP0060', 'Paula Cristina Mendes', 'F', '1989-11-30', 'Analista Administrativa', 'Administrativo', 'Foz do Iguaçu', 'PR'),
+-- Empregados admitidos que ainda não se vacinaram (permitem medir a cobertura vacinal)
+('EMP0061', 'Gabriel Antunes Prado', 'M', '1996-03-14', 'Vendedor', 'Comercial', 'Curitiba', 'PR'),
+('EMP0062', 'Isabela Fonseca Ramos', 'F', '1999-06-02', 'Assistente Comercial', 'Comercial', 'londrina', 'PR'),
+('EMP0063', 'Murilo Cesar Bastos', 'M', '1987-09-21', 'Vendedor', 'Comercial', 'Maringá', 'Paraná'),
+('EMP0064', 'Yasmin Carolina Reis', 'F', '2001-01-11', 'Estagiária Comercial', 'Comercial', 'Cascavel', 'PR'),
+('EMP0065', 'Caio Vinicius Moraes', 'M', '1990-12-05', 'Operador de Produção', 'Operações', 'Ponta Grossa', 'PR'),
+('EMP0066', 'Leticia Amaral Sousa', 'F', '1985-07-19', 'Operadora de Logística', 'Operações', 'Guarapuava', 'PR'),
+('EMP0067', 'Vitor Hugo Pacheco', 'M', '1979-04-28', 'Técnico de Manutenção', 'Operações', NULL, 'PR'),
+('EMP0068', 'Mariana Lacerda Pires', 'F', '1994-10-16', 'Analista Financeiro', 'Financeiro', 'Curitiba', 'PR'),
+('EMP0069', 'Rogerio Tavares Leal', 'M', '1973-02-25', 'Tesoureiro', 'Financeiro', 'Londrina', 'PR'),
+('EMP0070', 'Bianca Rezende Lopes', 'F', '1998-08-07', 'Analista de Marketing', 'Marketing', 'curitiba', 'pr'),
+('EMP0071', 'Igor Matheus Siqueira', 'M', '1997-05-13', 'Designer', 'Marketing', 'Maringá', 'PR'),
+('EMP0072', 'Elaine Cristina Prado', 'F', '1983-11-29', 'Assistente Administrativo', 'Administrativo', 'Cascavel', 'PR'),
+('EMP0073', 'Douglas Ferraz Vidal', 'M', '1992-03-03', 'Recepcionista', 'Administrativo', 'Foz do Iguaçu', 'PR'),
+('EMP0074', 'Sofia Helena Brandão', 'F', '1995-09-09', 'Inspetora de Qualidade', 'Qualidade', 'Ponta Grossa', 'PR'),
+('EMP0075', 'Joaquim Pedro Nogueira', 'M', '1988-06-24', 'Analista de RH', 'Recursos Humanos', 'São José dos Pinhais', 'PR'),
+('EMP0076', 'Luana Martins Coelho', 'F', '2000-02-17', 'Suporte de TI', 'Tecnologia da Informação', 'Curitiba', 'PR');
 
 INSERT INTO local_vacinacao (local_id, nome_local, tipo_local, cidade, estado, regiao) VALUES
 ('LOC001', 'UBS Centro', 'UBS', 'Foz do Iguaçu', 'PR', 'Oeste do Paraná'),

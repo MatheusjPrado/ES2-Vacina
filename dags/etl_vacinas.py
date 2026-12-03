@@ -297,6 +297,21 @@ def apply_business_rules(**context):
         if not v.get("valor_custo_padrao"):
             v["valor_custo_padrao"] = CUSTO.get(v["nome_vacina"], 0.0)
 
+    # Regra: a mesma vacina cadastrada mais de uma vez (mesmo nome padronizado e
+    # fabricante, ids diferentes) é unificada no menor vacina_id, e as aplicações
+    # que apontavam para o cadastro duplicado são redirecionadas para ele.
+    canonica = {}
+    remap = {}
+    for v in sorted(dados["vacinas"], key=lambda x: x["vacina_id"]):
+        chave = (v["nome_vacina"].lower(), (v.get("fabricante") or "").lower())
+        if chave in canonica:
+            remap[v["vacina_id"]] = canonica[chave]
+        else:
+            canonica[chave] = v["vacina_id"]
+    dados["vacinas"] = [v for v in dados["vacinas"] if v["vacina_id"] not in remap]
+    for a in dados["aplicacoes"]:
+        a["vacina_id"] = remap.get(a["vacina_id"], a["vacina_id"])
+
     custos = {v["vacina_id"]: float(v["valor_custo_padrao"]) for v in dados["vacinas"]}
     nomes = {v["vacina_id"]: v["nome_vacina"] for v in dados["vacinas"]}
 
@@ -309,11 +324,18 @@ def apply_business_rules(**context):
     emps = {e["empregado_id"] for e in dados["empregados"]}
     locs = {l["local_id"] for l in dados["locais"]}
     vacs = {v["vacina_id"] for v in dados["vacinas"]}
-    dados["aplicacoes"] = [
-        a
-        for a in dados["aplicacoes"]
-        if a["empregado_id"] in emps and a["local_id"] in locs and a["vacina_id"] in vacs
-    ]
+    validas = []
+    visto = set()
+    for a in dados["aplicacoes"]:
+        if a["empregado_id"] not in emps or a["local_id"] not in locs or a["vacina_id"] not in vacs:
+            continue
+        # após a unificação de vacinas podem surgir novas duplicatas
+        k = (a["empregado_id"], a["local_id"], a["vacina_id"], a["data_aplicacao"], a["quantidade_dose"])
+        if k in visto:
+            continue
+        visto.add(k)
+        validas.append(a)
+    dados["aplicacoes"] = validas
     context["ti"].xcom_push(key="dados", value=dados)
 
 

@@ -1,0 +1,56 @@
+table vw_aplicacoes_regiao
+	lineageTag: edd9c98c-257a-49ea-aeb1-f762c42c6933
+
+	measure 'Aplicações por Região' = SUM(vw_aplicacoes_regiao[total_aplicacoes])
+		formatString: #,0
+		lineageTag: f9066d53-5520-4dcc-b055-d03e01671063
+
+	measure 'Custo por Região' = SUM(vw_aplicacoes_regiao[custo_total])
+		formatString: R$ #,##0.00
+		lineageTag: 3ab5534d-7a8a-46e8-b58b-92516107d7d2
+
+	column regiao
+		dataType: string
+		lineageTag: 659fcc08-eebc-418f-a994-dd45b5a5b5c4
+		summarizeBy: none
+		sourceColumn: regiao
+
+		annotation SummarizationSetBy = Automatic
+
+	column estado
+		dataType: string
+		dataCategory: StateOrProvince
+		lineageTag: 41c59b3f-712d-4782-8033-db7ced041288
+		summarizeBy: none
+		sourceColumn: estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_aplicacoes
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5814595a-b3b8-4b78-8a86-626209e2343c
+		summarizeBy: sum
+		sourceColumn: total_aplicacoes
+
+		annotation SummarizationSetBy = Automatic
+
+	column custo_total
+		dataType: double
+		formatString: R$ #,##0.00
+		lineageTag: a7aac638-16e9-42d8-b0b3-a807325c341b
+		summarizeBy: sum
+		sourceColumn: custo_total
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vw_aplicacoes_regiao = m
+		mode: directQuery
+		source =
+				let
+				    Fonte = PostgreSQL.Database(Servidor, BancoDeDados),
+				    Dados = Fonte{[Schema="public",Item="vw_aplicacoes_regiao"]}[Data]
+				in
+				    Dados
+
+	annotation PBI_ResultType = Table

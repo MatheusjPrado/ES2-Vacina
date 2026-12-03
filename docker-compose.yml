@@ -54,7 +54,8 @@ services:
       POWERBI_USER: ${POWERBI_USER}
       POWERBI_PASSWORD: ${POWERBI_PASSWORD}
     ports:
-      - "5432:5432"
+      # 5433 no Windows para não colidir com um PostgreSQL local na 5432
+      - "${DW_PORT:-5433}:5432"
     volumes:
       - postgres-dw-data:/var/lib/postgresql/data
       - ./sql/postgres:/docker-entrypoint-initdb.d
@@ -114,6 +115,9 @@ services:
           --conn-password ${POSTGRES_PASSWORD} \
           --conn-schema ${POSTGRES_DB} \
           --conn-port 5432
+        # os comandos acima rodam como root e criam pastas em logs/;
+        # devolve a posse ao usuário do Airflow para o scheduler conseguir gravar
+        chown -R ${AIRFLOW_UID}:0 /opt/airflow/logs
     environment:
       <<: *airflow-common-env
       _AIRFLOW_WWW_USER_USERNAME: ${_AIRFLOW_WWW_USER_USERNAME:-admin}

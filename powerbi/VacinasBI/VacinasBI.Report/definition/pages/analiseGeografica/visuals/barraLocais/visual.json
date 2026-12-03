@@ -1,0 +1,111 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "barraLocais",
+  "position": {
+    "x": 800,
+    "y": 20,
+    "z": 1000,
+    "height": 400,
+    "width": 460,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_aplicacoes_local"
+                    }
+                  },
+                  "Property": "nome_local"
+                }
+              },
+              "queryRef": "vw_aplicacoes_local.nome_local",
+              "nativeQueryRef": "nome_local"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "vw_aplicacoes_local"
+                    }
+                  },
+                  "Property": "Aplicações por Local"
+                }
+              },
+              "queryRef": "vw_aplicacoes_local.Aplicações por Local",
+              "nativeQueryRef": "Aplicações por Local"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "vw_aplicacoes_local"
+                  }
+                },
+                "Property": "Aplicações por Local"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Aplicações por local de vacinação'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
